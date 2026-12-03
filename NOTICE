@@ -1,0 +1,30 @@
+pqc-mcu
+Copyright (c) 2026 EzuLabs
+
+pqc-mcu is dual-licensed. You may use it under the terms of the GNU
+General Public License, version 3 (see LICENSE), or under a commercial
+license from EzuLabs (see LICENSE-COMMERCIAL.md).
+
+SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-EzuLabs-Commercial
+
+This product implements the post-quantum cryptographic algorithms
+standardized in:
+
+  - FIPS 203 (Module-Lattice-Based Key-Encapsulation Mechanism, ML-KEM)
+  - FIPS 204 (Module-Lattice-Based Digital Signature Algorithm, ML-DSA)
+  - FIPS 202 (SHA-3 Standard: Permutation-Based Hash and Extendable-Output
+    Functions)
+
+Bit-exact equivalence with the reference implementations
+(pq-crystals/kyber, pq-crystals/dilithium) is verified by
+`make verify-pq-crystals` over 10,000 randomized iterations per scheme.
+pq-crystals' code is itself released into the public domain (CC0); the
+reference implementations are cited solely as the validation oracle for
+pqc-mcu's own independent implementation of the FIPS standards.
+
+Test infrastructure:
+  - Test vectors in tests/test_fips202.c are reproduced from FIPS 202
+    Appendix A.1 (public domain government publication).
+  - The dudect timing-leak harness (tests/dudect.c) implements the
+    statistical methodology of Reparaz, Balasch & Verbauwhede,
+    "Dude, is my code constant time?" (DATE 2017, eprint 2016/1123).

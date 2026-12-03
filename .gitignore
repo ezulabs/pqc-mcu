@@ -1,0 +1,16 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+*.su
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~
+
+# Local cache (fetched ACVP files, etc.)
+.cache/
